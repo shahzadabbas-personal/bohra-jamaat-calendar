@@ -1,5 +1,53 @@
 # Handoff archive
 
+## Archived 12/01/26
+
+- **Current task, 5 Oct 2026:** Catalog cleanup, 5 Oct 2026. Nine missing miqaats were added and four existing
+dates corrected, each checked against mumineen.org and ABNJ's own emails.
+Shahzad imported the 15 changed events into the live calendar. Ashara waaz and
+majlis times were dropped, Eid ul Adha given a morning placeholder, and the
+GitHub Actions schedule stopped. Committed and pushed (20b4491).
+- **Completed, 5 Oct 2026:**
+
+- **Nine miqaats added** to `core/catalog.yaml` and ABNJ's
+  `jamaats/nj-burhani/config.yaml`, all `confirmed: false`:
+  `salgirah-imamuz-zaman`, `milad-mohammed-burhanuddin`, `pehli-raat-rajab`,
+  `milad-amirul-mumineen`, `ayyam-barakat-khuldiyah`, `urus-taher-saifuddin`,
+  `urus-abdul-qadir-najmuddin`, `khatmul-quran-shehrullah`,
+  `urus-abdul-husain-husamuddin`. Originals listed in `HANDOFF-archive.md`.
+  `milad-mohammed-burhanuddin` clears the review flag the sweep raised daily
+  since 26 Sep.
+- **Four dates corrected** to match mumineen.org:
+
+  | Entry | Was | Now | 1448H date |
+  |---|---|---|---|
+  | `lailatul-qadr` | 23mi, offset 0 | 23mi, offset −1 (evening of 22mi) | 27 Feb 2027 |
+  | `shahadat-ameerul-mumineen` | 21mi | 19mi | 24 Feb 2027 |
+  | `urus-mohammed-burhanuddin` | 13mi ×3, offset 0 | 14mi ×3, offset −1 (raats ending on the 16mi urus) | 25–27 Aug 2026, unchanged |
+  | `shahadat-fatema` | 9mi, offset −1 | 10mi, offset −1 | **19 Oct 2026** (was 18 Oct) |
+
+- **Imported to the live calendar** by Shahzad on 5 Oct 2026: 15 events (12 new,
+  3 moved). Shahzad confirmed the Fatema tuz Zahra majlis now shows on
+  Mon 19 Oct 2026. He also imported the Eid ul Adha placeholder. Both import
+  files have been deleted.
+- `core/test_sweep.py`: `test_day_range_uids` now supplies its own Ashara waaz
+  and majlis entries, since ABNJ's config no longer lists them.
+- **Published OAuth app no longer expires.** The daily sweep still succeeded on
+  5 Oct 2026, past the 30 Sep mark (`logs/sweep-2026-10.log`).
+- **Checks, 5 Oct 2026:**
+
+- All four test files pass on 5 Oct 2026 with `python_main_env`:
+  `core/misri.py`, `core/test_sweep.py` (116 checks), `core/test_dates.py`,
+  `core/test_personal.py`.
+- `core/generate.py jamaats/nj-burhani --years 1` produces 86 events (102 before
+  the Ashara entries came out).
+- Each new or moved miqaat was checked against mumineen.org's 1448H list and
+  against the ABNJ email that announced it in 1447H; all land on the announced
+  evening. The two Khatmul Quran programmes are not on mumineen.org and rest on
+  the emails alone.
+- **Not run:** lint. `ruff` is not installed in `python_main_env`.
+- **Confirmed by Shahzad, not by Claude:** the import result in Google Calendar.
+
 ## Archived 10/05/26
 
 - **Unresolved: the kabisa set** (superseded 24 Sep 2026 by the mumineen.org

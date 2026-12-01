@@ -1,6 +1,6 @@
 # HANDOFF
 
-Updated 5 Oct 2026 (Claude Code session with Shahzad).
+Updated 1 Dec 2026 (Claude Code session with Shahzad).
 
 Context for picking this project up in Cowork, Claude Code or Codex. Decisions
 and open questions, not a transcript. Pruned items live in `HANDOFF-archive.md`.
@@ -18,11 +18,21 @@ committed from here on is visible to anyone.
 
 ## Current task
 
-Catalog cleanup, 5 Oct 2026. Nine missing miqaats were added and four existing
-dates corrected, each checked against mumineen.org and ABNJ's own emails.
-Shahzad imported the 15 changed events into the live calendar. Ashara waaz and
-majlis times were dropped, Eid ul Adha given a morning placeholder, and the
-GitHub Actions schedule stopped. Committed and pushed (20b4491).
+Urus dates fixed, 1 Dec 2026. Shahzad reported this week's urus were off.
+Two causes, both fixed:
+
+- **Five urus were shifted a day early twice.** Their catalog `day` held the
+  evening ABNJ announces (a daylight date) instead of mumineen.org's canonical
+  day, and `observed_offset: -1` then moved them back a second day. Fixed in
+  `core/catalog.yaml`; see Completed.
+- **The daily sweep had been failing since 21 Nov 2026.** The project moved into
+  `C:/Users/shahz/OneDrive/personal-projects/community/`, and the Windows task
+  "Bohra miqaat sweep" still pointed at the old folder (Last Result
+  0x8007010B, "directory name is invalid"). Repointed; a manual run succeeded.
+  If the folder moves again, update the task's action and start-in.
+
+Remaining: the other `observed_offset: -1` entries that the 5 Oct session did
+not touch may carry the same double shift. See Next action.
 
 ## Decisions
 
@@ -79,50 +89,58 @@ GitHub Actions schedule stopped. Committed and pushed (20b4491).
   teejia and sadaqallah notices. Extract only miqaat/time/venue, never cache raw
   bodies.
 
+
 ## Completed
 
-- **Nine miqaats added** to `core/catalog.yaml` and ABNJ's
-  `jamaats/nj-burhani/config.yaml`, all `confirmed: false`:
-  `salgirah-imamuz-zaman`, `milad-mohammed-burhanuddin`, `pehli-raat-rajab`,
-  `milad-amirul-mumineen`, `ayyam-barakat-khuldiyah`, `urus-taher-saifuddin`,
-  `urus-abdul-qadir-najmuddin`, `khatmul-quran-shehrullah`,
-  `urus-abdul-husain-husamuddin`. Originals listed in `HANDOFF-archive.md`.
-  `milad-mohammed-burhanuddin` clears the review flag the sweep raised daily
-  since 26 Sep.
-- **Four dates corrected** to match mumineen.org:
+- **Five urus moved to mumineen.org's canonical day** in `core/catalog.yaml`
+  (offset stays −1 in `jamaats/nj-burhani/config.yaml`):
 
-  | Entry | Was | Now | 1448H date |
+  | Entry | Was | Now | 1448H evening |
   |---|---|---|---|
-  | `lailatul-qadr` | 23mi, offset 0 | 23mi, offset −1 (evening of 22mi) | 27 Feb 2027 |
-  | `shahadat-ameerul-mumineen` | 21mi | 19mi | 24 Feb 2027 |
-  | `urus-mohammed-burhanuddin` | 13mi ×3, offset 0 | 14mi ×3, offset −1 (raats ending on the 16mi urus) | 25–27 Aug 2026, unchanged |
-  | `shahadat-fatema` | 9mi, offset −1 | 10mi, offset −1 | **19 Oct 2026** (was 18 Oct) |
+  | `urus-ismail-badruddin` | 22mi | 23mi | Tue 1 Dec 2026 (announced 18:30) |
+  | `urus-qutubuddin-shaheed` | 26mi | 27mi | Sat 5 Dec 2026 (announced 17:30) |
+  | `urus-noormohammed-nooruddin` | 3mi | 4mi | Fri 11 Dec 2026 |
+  | `urus-hurratul-maleka` | 21mi | 22mi | Thu 28 Jan 2027 |
+  | `urus-abdul-qadir-hakimuddin` | 26mi | 27mi | Fri 2 Apr 2027 |
 
-- **Imported to the live calendar** by Shahzad on 5 Oct 2026: 15 events (12 new,
-  3 moved). Shahzad confirmed the Fatema tuz Zahra majlis now shows on
-  Mon 19 Oct 2026. He also imported the Eid ul Adha placeholder. Both import
-  files have been deleted.
-- `core/test_sweep.py`: `test_day_range_uids` now supplies its own Ashara waaz
-  and majlis entries, since ABNJ's config no longer lists them.
-- **Published OAuth app no longer expires.** The daily sweep still succeeded on
-  5 Oct 2026, past the 30 Sep mark (`logs/sweep-2026-10.log`).
+- **Live Miqaat calendar updated, no import.** The first two were promoted by
+  `sweep.py --since 2026-11-18 --apply` from ABNJ's emails. The last three were
+  moved by patching each event (found by UID) through the sweep's own Google
+  credentials; they keep `source: generated`. All five descriptions now carry
+  the corrected Hijri day (e.g. `23mi Jamadil Ukhra 1448H`).
+- **Scheduled task repointed** to
+  `C:/Users/shahz/OneDrive/personal-projects/community/bohra-jamaat-calendar`
+  (action and working directory). Log continues in `logs/sweep-2026-12.log`.
+- `jamaats/nj-burhani/nj-burhani.ics` regenerated locally (86 events). Not
+  imported, per the import-only-affected-events rule.
 
 ## Checks
 
-- All four test files pass on 5 Oct 2026 with `python_main_env`:
-  `core/misri.py`, `core/test_sweep.py` (116 checks), `core/test_dates.py`,
-  `core/test_personal.py`.
-- `core/generate.py jamaats/nj-burhani --years 1` produces 86 events (102 before
-  the Ashara entries came out).
-- Each new or moved miqaat was checked against mumineen.org's 1448H list and
-  against the ABNJ email that announced it in 1447H; all land on the announced
-  evening. The two Khatmul Quran programmes are not on mumineen.org and rest on
-  the emails alone.
-- **Not run:** lint. `ruff` is not installed in `python_main_env`.
-- **Confirmed by Shahzad, not by Claude:** the import result in Google Calendar.
+- 1 Dec 2026, `python_main_env`: `core/misri.py`, `core/test_sweep.py`
+  (exit 0), `core/test_dates.py`, `core/test_personal.py` all pass.
+- Each of the five fixed urus checked three ways: mumineen.org's 1448H day,
+  the 1447H ABNJ email subject (held on daylight 22mi, 26mi, 3mi, 21mi, 26mi,
+  i.e. the canonical day's eve), and the regenerated ICS date.
+- Patched events read back from the Google Calendar API with the expected
+  start times and labels.
+- Scheduled task run by hand at 11:50 on 1 Dec 2026: result 0, "2 already
+  current".
+- `fakhruddin-shaheed` (26mi, offset 0) and `abduttaiyeb-abdeali` (11mi,
+  offset 0) are one day before mumineen.org but land on the same evening, so
+  they produce correct dates. Not changed.
+- **Not run:** lint (`ruff` not installed).
+- **Not checked:** the remaining offset −1 entries (Next action).
 
 ## Open issues
 
+- **Other offset −1 entries unverified** for the same double shift:
+  `darees-majlis`, `chehlum`, `shahadat-imam-hasan`, `milad-un-nabi`,
+  `matam-majlis-ramadan`, `lailatul-meraj`, `shab-e-barat`,
+  `lailatus-salaseen`, `eid-raat`. Revisit before Lailatul Meraj (3 Jan 2027).
+- **`fakhruddin-shaheed` and `abduttaiyeb-abdeali` break the canonical-day
+  rule** (stored as the eve with offset 0). Output is correct; tidy only if
+  touched for another reason.
+- **Not pushed.** The 1 Dec 2026 commit is local only; the repo is public.
 - **Yaumul Arafa and Ghadir-e-Khum have no start time**, so they default to
   19:00 until the sweep corrects them. Left as is.
 - **`khatmul-quran-shehrullah` may have been a one-off** in 1447H. Revisit when:
@@ -134,12 +152,15 @@ GitHub Actions schedule stopped. Committed and pushed (20b4491).
 - **Kabisa past 1450H is unproven.** The sweep halts if a whole Hijri month
   comes out shifted. Revisit when: the Moharram 1449H roundup arrives (about
   May 2027), which is itself the check.
+- **Share page buttons untested** on iPhone and Android (Left to do, item 1).
 - Bohra dates and personal dates items and the Codex review findings below.
 
 ## Next action
 
-Test the share page's new Bohra dates buttons once on an iPhone and once on
-Android (see "Left to do" below).
+Check the offset −1 entries listed in Open issues against mumineen.org
+(`POST https://mumineen.org/api/calendar/monthly-miqaats`) and the 1447H ABNJ
+email for each, starting with `lailatul-meraj` (3 Jan 2027). Fix any double
+shift in `core/catalog.yaml` and patch only those events on the live calendar.
 
 ## Daily Bohra dates and personal dates (both live 24 Sep 2026)
 

@@ -124,13 +124,13 @@ miqaats:
   - id: urus-ismail-badruddin
     name: Urus - Syedna Ismail Badruddin (RA), Jamnagar
     month: 6
-    day: 22
+    day: 23
     category: urus
 
   - id: urus-qutubuddin-shaheed
     name: Lailate Urus - Syedna Qutubuddin Shaheed (AQ)
     month: 6
-    day: 26
+    day: 27
     category: urus
 
   # --- Rajab ul Asab (7) ---
@@ -144,7 +144,7 @@ miqaats:
   - id: urus-noormohammed-nooruddin
     name: Urus - Syedna NoorMohammed Nooruddin (AQ), Mandvi
     month: 7
-    day: 3
+    day: 4
     category: urus
 
   - id: milad-amirul-mumineen
@@ -199,7 +199,7 @@ miqaats:
   - id: urus-hurratul-maleka
     name: Urus - Maulatena Hurratul Maleka (RA)
     month: 8
-    day: 21
+    day: 22
     category: urus
 
   - id: shab-e-barat
@@ -297,7 +297,7 @@ miqaats:
   - id: urus-abdul-qadir-hakimuddin
     name: Urus - Syedi Abdul Qadir Hakimuddin (AQ)
     month: 10
-    day: 26
+    day: 27
     category: urus
 
   # --- Zilqadatil Haraam (11) ---
