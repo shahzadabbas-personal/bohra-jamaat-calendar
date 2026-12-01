@@ -140,7 +140,6 @@ not touch may carry the same double shift. See Next action.
 - **`fakhruddin-shaheed` and `abduttaiyeb-abdeali` break the canonical-day
   rule** (stored as the eve with offset 0). Output is correct; tidy only if
   touched for another reason.
-- **Not pushed.** The 1 Dec 2026 commit is local only; the repo is public.
 - **Yaumul Arafa and Ghadir-e-Khum have no start time**, so they default to
   19:00 until the sweep corrects them. Left as is.
 - **`khatmul-quran-shehrullah` may have been a one-off** in 1447H. Revisit when:
